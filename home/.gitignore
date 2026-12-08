@@ -1,0 +1,5 @@
+.idea/
+.mirrord/
+.local/
+.claudeignore
+**/.claude/settings.local.json

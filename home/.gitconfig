@@ -1,0 +1,31 @@
+[core]
+	excludesFile = ~/.gitignore
+	autocrlf = input
+[user]
+	name = bleschunov
+	email = you@example.com  # real value lives in ~/.gitconfig.local
+[alias]
+	release = "!f() { \
+  target_version=$1; \
+  base_branch=${2:-$(git remote show origin | sed -n '/HEAD branch/s/.*: //p')}; \
+  echo \"Creating release/$target_version from $base_branch...\"; \
+  git branch \"release/$target_version\" \"$base_branch\" && \
+  git push origin \
+    -o ci.skip \
+    -o merge_request.create \
+    -o merge_request.title=\"Release $target_version\" \
+    -o merge_request.draft \
+    -o merge_request.remove_source_branch \
+    \"release/$target_version\"; \
+}; f"
+	main = !git switch $(git symbolic-ref refs/remotes/origin/HEAD | sed \"s@^refs/remotes/origin/@@\")
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+# Machine-specific settings (email, etc.), not in git
+[include]
+	path = ~/.gitconfig.local
