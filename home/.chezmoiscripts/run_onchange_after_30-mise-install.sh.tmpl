@@ -1,0 +1,6 @@
+#!/bin/bash
+# Installs the tools from ~/.config/mise/config.toml; re-runs when it changes.
+# mise config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+eval "$({{ .brewPrefix }}/bin/brew shellenv)"
+mise install --yes

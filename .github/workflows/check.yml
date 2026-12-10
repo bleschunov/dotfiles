@@ -1,0 +1,39 @@
+name: check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  apply:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]   # Apple Silicon and Intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install chezmoi
+        run: sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+
+      - name: Apply dotfiles (without the brew and macOS scripts)
+        run: |
+          "$HOME/.local/bin/chezmoi" init --apply --exclude scripts \
+            --source "$GITHUB_WORKSPACE" \
+            --promptString 'Git email for this machine=ci@example.com' \
+            --promptBool 'Personal machine (games, media apps)=false'
+          "$HOME/.local/bin/chezmoi" verify --exclude scripts
+
+      - name: Scripts render and parse
+        run: |
+          for f in home/.chezmoiscripts/*; do
+            "$HOME/.local/bin/chezmoi" execute-template < "$f" | bash -n
+          done
+
+      - name: Brewfile parses
+        run: brew bundle list --all --file=Brewfile >/dev/null
+
+      - name: zsh starts cleanly
+        run: zsh -i -c 'alias n >/dev/null && echo ok'

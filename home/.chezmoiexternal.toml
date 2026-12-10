@@ -1,0 +1,22 @@
+# Third-party code the configs need. Pulled at most once a week by `chezmoi apply`.
+
+[".oh-my-zsh"]
+  type = "git-repo"
+  url = "https://github.com/ohmyzsh/ohmyzsh.git"
+  refreshPeriod = "168h"
+  clone.args = ["--depth", "1"]
+  pull.args = ["--ff-only"]
+
+[".oh-my-zsh/custom/themes/powerlevel10k"]
+  type = "git-repo"
+  url = "https://github.com/romkatv/powerlevel10k.git"
+  refreshPeriod = "168h"
+  clone.args = ["--depth", "1"]
+  pull.args = ["--ff-only"]
+
+[".config/alacritty/themes"]
+  type = "git-repo"
+  url = "https://github.com/alacritty/alacritty-theme.git"
+  refreshPeriod = "168h"
+  clone.args = ["--depth", "1"]
+  pull.args = ["--ff-only"]

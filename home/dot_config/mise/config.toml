@@ -1,0 +1,9 @@
+# Global tool versions for mise. Change with `mise use -g <tool>@<version>`,
+# then `chezmoi re-add ~/.config/mise/config.toml`. Python is managed by uv.
+[tools]
+go = "1.26"
+node = "25"
+
+[settings]
+# Respect .nvmrc / .node-version / .go-version in projects
+idiomatic_version_file_enable_tools = ["node", "go"]

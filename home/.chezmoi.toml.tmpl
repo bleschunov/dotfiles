@@ -1,0 +1,16 @@
+{{- /* Asked once on `chezmoi init`, kept in ~/.config/chezmoi/chezmoi.toml */ -}}
+{{- $email := promptStringOnce . "email" "Git email for this machine" -}}
+{{- $personal := promptBoolOnce . "personal" "Personal machine (games, media apps)" -}}
+{{- $brewPrefix := "/usr/local" -}}
+{{- if eq .chezmoi.arch "arm64" }}{{ $brewPrefix = "/opt/homebrew" }}{{ end -}}
+
+# Keep the repo where `chezmoi init` put it (e.g. ~/code/dotfiles)
+sourceDir = {{ .chezmoi.workingTree | quote }}
+
+[data]
+  email = {{ $email | quote }}
+  personal = {{ $personal }}
+  brewPrefix = {{ $brewPrefix | quote }}
+
+[diff]
+  exclude = ["scripts"]

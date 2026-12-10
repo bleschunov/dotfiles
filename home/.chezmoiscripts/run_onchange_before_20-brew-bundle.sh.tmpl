@@ -1,0 +1,8 @@
+#!/bin/bash
+# Re-runs whenever the Brewfile changes.
+# Brewfile hash: {{ include (joinPath .chezmoi.workingTree "Brewfile") | sha256sum }}
+set -euo pipefail
+
+eval "$({{ .brewPrefix }}/bin/brew shellenv)"
+export HOMEBREW_DOTFILES_PERSONAL={{ .personal }}
+brew bundle --file={{ joinPath .chezmoi.workingTree "Brewfile" | quote }}

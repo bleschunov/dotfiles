@@ -1,0 +1,2 @@
+# uv tools, chezmoi
+export PATH="$HOME/.local/bin:$PATH"

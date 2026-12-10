@@ -3,7 +3,7 @@
 	autocrlf = input
 [user]
 	name = bleschunov
-	email = you@example.com  # real value lives in ~/.gitconfig.local
+	email = {{ .email }}
 [alias]
 	release = "!f() { \
   target_version=$1; \
@@ -21,11 +21,11 @@
 	main = !git switch $(git symbolic-ref refs/remotes/origin/HEAD | sed \"s@^refs/remotes/origin/@@\")
 [credential "https://github.com"]
 	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !gh auth git-credential
 
-# Machine-specific settings (email, etc.), not in git
+# Optional machine-specific overrides, not in git
 [include]
 	path = ~/.gitconfig.local
