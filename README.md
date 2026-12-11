@@ -16,7 +16,8 @@ questions (git email, personal machine or not) and then:
 3. clones oh-my-zsh, powerlevel10k and alacritty-theme;
 4. writes the configs into `$HOME`;
 5. installs Node and Go with mise;
-6. applies a few macOS defaults (key repeat, Finder, screenshots folder).
+6. sets up Docker on Colima (no Docker Desktop) and starts it at login;
+7. applies macOS preferences (keyboard, trackpad, Dock, Finder, screenshots), the computer name, the firewall and no idle sleep on AC power.
 
 `--use-builtin-git true` is only needed for that first clone, on a Mac that has
 no git yet. Then: `exec zsh`, `gh auth login`, and put API keys in `~/.secrets.zsh`.
@@ -44,7 +45,7 @@ Brewfile                         Homebrew packages (re-installed when it changes
 home/                            chezmoi source state (see .chezmoiroot)
   .chezmoi.toml.tmpl             init questions → ~/.config/chezmoi/chezmoi.toml
   .chezmoiexternal.toml          oh-my-zsh, powerlevel10k, alacritty-theme
-  .chezmoiscripts/               Homebrew, brew bundle, mise install, macOS defaults
+  .chezmoiscripts/               Homebrew, brew bundle, mise, Docker/Colima, macOS settings
   dot_zshrc dot_zprofile.tmpl dot_zshenv dot_aliases.zsh dot_p10k.zsh
   dot_gitconfig.tmpl dot_gitignore
   create_private_dot_secrets.zsh ~/.secrets.zsh, created once with mode 600

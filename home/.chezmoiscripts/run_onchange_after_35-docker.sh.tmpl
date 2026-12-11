@@ -1,0 +1,32 @@
+#!/bin/bash
+# Docker CLI on Colima: plugins from Homebrew, logins in the Keychain,
+# Colima started at login. Re-runs when this file changes.
+set -euo pipefail
+eval "$({{ .brewPrefix }}/bin/brew shellenv)"
+
+/usr/bin/python3 - <<'PY'
+import json, os
+path = os.path.expanduser("~/.docker/config.json")
+os.makedirs(os.path.dirname(path), exist_ok=True)
+cfg = json.load(open(path)) if os.path.exists(path) else {}
+
+cfg["credsStore"] = "osxkeychain"                       # docker-credential-helper
+helpers = {k: v for k, v in cfg.get("credHelpers", {}).items() if v != "gcloud"}
+if helpers:
+    cfg["credHelpers"] = helpers
+else:
+    cfg.pop("credHelpers", None)
+if cfg.get("currentContext") == "desktop-linux":        # left over from Docker Desktop
+    cfg.pop("currentContext")
+dirs = cfg.setdefault("cliPluginsExtraDirs", [])
+plugins = "{{ .brewPrefix }}/lib/docker/cli-plugins"    # docker compose, docker buildx
+if plugins not in dirs:
+    dirs.append(plugins)
+
+with open(path, "w") as f:
+    json.dump(cfg, f, indent=2)
+    f.write("\n")
+PY
+
+# Start Colima now and at every login
+brew services start colima

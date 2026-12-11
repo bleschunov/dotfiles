@@ -23,7 +23,14 @@ brew "mypy"
 # Infra & cloud
 brew "hashicorp/tap/terraform"
 brew "awscli"
-cask "docker-desktop"
+brew "kubernetes-cli"
+
+# Docker without Docker Desktop: Colima VM + docker CLI and plugins
+brew "colima"
+brew "docker"
+brew "docker-compose"
+brew "docker-buildx"
+brew "docker-credential-helper"
 cask "lens"
 cask "ngrok"
 cask "dbeaver-community"
