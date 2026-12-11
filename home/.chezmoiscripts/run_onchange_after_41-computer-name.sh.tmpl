@@ -1,0 +1,10 @@
+#!/bin/bash
+# Computer name from ~/.config/chezmoi/chezmoi.toml (asked on `chezmoi init`).
+set -euo pipefail
+NAME={{ .computerName | quote }}
+HOST=$(printf '%s' "$NAME" | tr -d "’'" | sed -E 's/[^A-Za-z0-9-]+/-/g; s/^-+//; s/-+$//')
+if [ "$(scutil --get ComputerName)" != "$NAME" ] || [ "$(scutil --get LocalHostName)" != "$HOST" ]; then
+  echo "Renaming this Mac to \"$NAME\" (needs sudo)..."
+  sudo scutil --set ComputerName "$NAME"
+  sudo scutil --set LocalHostName "$HOST"
+fi

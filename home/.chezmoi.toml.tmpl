@@ -1,6 +1,7 @@
 {{- /* Asked once on `chezmoi init`, kept in ~/.config/chezmoi/chezmoi.toml */ -}}
 {{- $email := promptStringOnce . "email" "Git email for this machine" -}}
 {{- $personal := promptBoolOnce . "personal" "Personal machine (games, media apps)" -}}
+{{- $computerName := promptStringOnce . "computerName" "Computer name" (output "scutil" "--get" "ComputerName" | trim) -}}
 {{- $brewPrefix := "/usr/local" -}}
 {{- if eq .chezmoi.arch "arm64" }}{{ $brewPrefix = "/opt/homebrew" }}{{ end -}}
 
@@ -10,6 +11,7 @@ sourceDir = {{ .chezmoi.workingTree | quote }}
 [data]
   email = {{ $email | quote }}
   personal = {{ $personal }}
+  computerName = {{ $computerName | quote }}
   brewPrefix = {{ $brewPrefix | quote }}
 
 [diff]

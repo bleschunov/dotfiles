@@ -23,7 +23,8 @@ jobs:
           "$HOME/.local/bin/chezmoi" init --apply --exclude scripts \
             --source "$GITHUB_WORKSPACE" \
             --promptString 'Git email for this machine=ci@example.com' \
-            --promptBool 'Personal machine (games, media apps)=false'
+            --promptBool 'Personal machine (games, media apps)=false' \
+            --promptString 'Computer name=ci-mac'
           "$HOME/.local/bin/chezmoi" verify --exclude scripts
 
       - name: Scripts render and parse
