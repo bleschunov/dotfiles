@@ -1,6 +1,6 @@
 #!/bin/bash
-# Docker CLI on Colima: plugins from Homebrew, logins in the Keychain,
-# Colima started at login. Re-runs when this file changes.
+# Docker CLI on Colima: plugins from Homebrew, logins in the Keychain.
+# Colima is started by hand: `colima start`. Re-runs when this file changes.
 set -euo pipefail
 eval "$({{ .brewPrefix }}/bin/brew shellenv)"
 
@@ -28,5 +28,5 @@ with open(path, "w") as f:
     f.write("\n")
 PY
 
-# Start Colima now and at every login
-brew services start colima
+# No autostart: drop the login service if an older version of this script added it
+brew services stop colima >/dev/null 2>&1 || true

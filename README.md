@@ -16,7 +16,7 @@ questions (git email, personal machine or not) and then:
 3. clones oh-my-zsh, powerlevel10k and alacritty-theme;
 4. writes the configs into `$HOME`;
 5. installs Node and Go with mise;
-6. sets up Docker on Colima (no Docker Desktop) and starts it at login;
+6. sets up Docker on Colima (no Docker Desktop; start it with `colima start`);
 7. applies macOS preferences (keyboard, trackpad, Dock, Finder, screenshots), the computer name, the firewall and no idle sleep on AC power.
 
 `--use-builtin-git true` is only needed for that first clone, on a Mac that has
